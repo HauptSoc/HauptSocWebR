@@ -1,0 +1,141 @@
+// "My Journey" timeline (journey.qmd).
+// Imported into theme-light.scss and theme-dark.scss.
+
+.journey-today-heading {
+  margin-top: 2.5rem;
+}
+
+.journey {
+  position: relative;
+  margin: 2rem 0 3rem;
+  padding-left: 2.5rem;
+
+  // vertical time axis
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0.6rem;
+    top: 0.5rem;
+    bottom: 0;
+    width: 3px;
+    border-radius: 2px;
+    background: linear-gradient(to bottom, $primary, rgba($primary, 0.15));
+  }
+}
+
+.journey-chapter {
+  position: relative;
+  margin-bottom: 3rem;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+
+  // dot on the time axis
+  &::before {
+    content: "";
+    position: absolute;
+    left: calc(-2.5rem + 0.6rem - 7px + 1.5px);
+    top: 0.35rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: $body-bg;
+    border: 3px solid $primary;
+  }
+
+  h3 {
+    margin-top: 0.2rem;
+    font-family: $font-family-serif;
+  }
+}
+
+.journey-chapter.journey-hidden {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.journey-when {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: $primary;
+}
+
+.journey-body {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1.5rem;
+  align-items: start;
+  margin: 0.75rem 0 1rem;
+}
+
+.journey-image img,
+.journey-placeholder {
+  width: 100%;
+  border-radius: 0.5rem;
+}
+
+.journey-image img {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.journey-image figcaption {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.journey-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: rgba($body-color, 0.6);
+  border: 2px dashed rgba($body-color, 0.2);
+  background-color: mix($body-bg, $primary, 95%);
+}
+
+.journey-milestones ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+
+  li {
+    padding: 0.3rem 0;
+    border-top: 1px solid rgba($body-color, 0.08);
+    font-size: 0.92rem;
+  }
+}
+
+.ms-tag {
+  display: inline-block;
+  min-width: 4.8rem;
+  margin-right: 0.5rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: $body-color;
+  background-color: rgba($body-color, 0.1);
+
+  &.position { color: #fff; background-color: $primary; }
+  &.degree   { color: #fff; background-color: #3c6e8f; }
+  &.award    { color: #1a1a1a; background-color: #e3b448; }
+}
+
+@media (max-width: 767.98px) {
+  .journey {
+    padding-left: 1.8rem;
+  }
+  .journey-chapter::before {
+    left: calc(-1.8rem + 0.6rem - 7px + 1.5px);
+  }
+  .journey-body {
+    grid-template-columns: 1fr;
+  }
+}

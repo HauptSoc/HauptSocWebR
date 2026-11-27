@@ -1,0 +1,215 @@
+---
+title: "My Journey"
+subtitle: "A trip backwards in time: from my current research to where it all began."
+---
+
+<!--
+VORLAGE – so bearbeitest du die Seite:
+
+* Jedes Kapitel ist ein Block ::: {.journey-chapter} … :::. Reihenfolge = neueste
+  zuerst. Kapitel kopieren, um weitere hinzuzufügen.
+* Bilder: Den Platzhalter [Image: …]{.journey-placeholder} ersetzen durch
+    ![Bildunterschrift](images/journey/dateiname.jpg)
+  Bilder bitte in images/journey/ ablegen (Querformat, ca. 1200 px breit).
+* Text: Die Absätze unter "Entwurf" sind kurze, aus dem CV abgeleitete
+  Vorschläge – frei ersetzen, beliebig lang, normales Markdown.
+* Meilensteine: Liste in ::: {.journey-milestones}. Kategorien über die Klasse
+  des Tags: .position, .degree, .award.
+-->
+
+## How I got here {.journey-today-heading}
+
+::: {.journey}
+
+<!-- ===================================================================== -->
+::: {.journey-chapter}
+[2023 – today]{.journey-when}
+
+### Professorship at KIT
+
+::: {.journey-body}
+::: {.journey-image}
+[Image: KIT / Computational Social Science]{.journey-placeholder}
+:::
+
+::: {.journey-text}
+<!-- Entwurf -->
+In 2023 I took on a permanent position as Akademischer Oberrat at KIT's sociology department. Since 2025 I have been an adjunct professor of sociology in the department of Computational Social Science.
+:::
+:::
+
+::: {.journey-milestones}
+- [Position]{.ms-tag .position} **2025** Adjunct Professor (apl. Professor) of Sociology, Computational Social Science, KIT
+- [Position]{.ms-tag .position} **2023** Akademischer Oberrat, Department of Sociology, KIT
+:::
+:::
+
+<!-- ===================================================================== -->
+::: {.journey-chapter}
+[2018 – 2021]{.journey-when}
+
+### Interim professorships and habilitation
+
+::: {.journey-body}
+::: {.journey-image}
+[Image: Chemnitz / Karlsruhe]{.journey-placeholder}
+:::
+
+::: {.journey-text}
+<!-- Entwurf -->
+Two interim professorships gave me my first experience of running a chair: in Chemnitz in 2018 and back in Karlsruhe in 2019/20. In 2021 I completed my habilitation on the regulation of work, social structures, and inequality.
+:::
+:::
+
+::: {.journey-milestones}
+- [Degree]{.ms-tag .degree} **2021** Habilitation and venia legendi in sociology, KIT. Thesis: *The Regulation of Work, Social Structures, and Inequality*
+- [Position]{.ms-tag .position} **2019–20** Interim Professor (W3), Sociology II, KIT
+- [Position]{.ms-tag .position} **2018** Interim Professor (W2), Empirical Social Research, TU Chemnitz
+:::
+:::
+
+<!-- ===================================================================== -->
+::: {.journey-chapter}
+[2015 – 2019]{.journey-when}
+
+### Leading my own research group
+
+::: {.journey-body}
+::: {.journey-image}
+[Image: Research group "Economic Inequality and Labor Markets"]{.journey-placeholder}
+:::
+
+::: {.journey-text}
+<!-- Entwurf -->
+After my PhD I led the junior research group *Economic Inequality and Labor Markets* at KIT, supported by Baden-Württemberg's elite programme for postdocs.
+:::
+:::
+
+::: {.journey-milestones}
+- [Position]{.ms-tag .position} **2015–19** Head of the junior research group *Economic Inequality and Labor Markets*, KIT
+- [Award]{.ms-tag .award} **2016** YIN Award for the best collaborative project, Young Investigator Network, KIT
+- [Award]{.ms-tag .award} **2016** Member of the Junge Akademie, Academy of Sciences and Literature, Mainz
+- [Award]{.ms-tag .award} **2015** Admitted to the Elite Programme for Postdocs of the State of Baden-Württemberg
+:::
+:::
+
+<!-- ===================================================================== -->
+::: {.journey-chapter}
+[2014 – 2015]{.journey-when}
+
+### PhD and a stay at Cornell
+
+::: {.journey-body}
+::: {.journey-image}
+[Image: Cornell University, Ithaca]{.journey-placeholder}
+:::
+
+::: {.journey-text}
+<!-- Entwurf -->
+I completed my PhD in 2014 with a dissertation on wage inequality through social closure. The same year, a KHYS scholarship took me to the Center for the Study of Inequality at Cornell University as a visiting scholar. In 2015 the dissertation received two awards.
+:::
+:::
+
+::: {.journey-milestones}
+- [Award]{.ms-tag .award} **2015** Hermann Billing Award for outstanding theses at KIT
+- [Award]{.ms-tag .award} **2015** Südwestmetall Award for work relevant to the industrial world of work
+- [Position]{.ms-tag .position} **2014** Visiting Scholar, Center for the Study of Inequality, Cornell University
+- [Award]{.ms-tag .award} **2014** KHYS scholarship for a research stay at Cornell University
+- [Position]{.ms-tag .position} **2014–23** Akademischer Rat, Department of Sociology, KIT
+- [Degree]{.ms-tag .degree} **2014** Dr. phil. in Sociology, KIT, *summa cum laude*. Dissertation: *Lohnungleichheit durch soziale Schließung* (advisors: Gerd Nollmann, Martin Abraham)
+:::
+:::
+
+<!-- ===================================================================== -->
+::: {.journey-chapter}
+[2008 – 2014]{.journey-when}
+
+### Arriving in Karlsruhe
+
+::: {.journey-body}
+::: {.journey-image}
+[Image: Karlsruhe]{.journey-placeholder}
+:::
+
+::: {.journey-text}
+<!-- Entwurf -->
+In 2008 I moved to Karlsruhe to work as a research associate in KIT's sociology department, where I began my doctoral research. In 2013 our team received KIT's award for excellent teaching.
+:::
+:::
+
+::: {.journey-milestones}
+- [Award]{.ms-tag .award} **2013** Teaching Excellence Award of the Faculty of Humanities and Social Sciences, KIT (with Paul Eisewicht, Alexa Kunz, Tilo Grenz)
+- [Award]{.ms-tag .award} **2009** DFG funding to attend the Essex Summer School in Social Science Data Analysis
+- [Position]{.ms-tag .position} **2008–14** Research Associate, Department of Sociology, KIT
+:::
+:::
+
+<!-- ===================================================================== -->
+::: {.journey-chapter}
+[2002 – 2007]{.journey-when}
+
+### Studying in Jena
+
+::: {.journey-body}
+::: {.journey-image}
+[Image: Jena / Friedrich Schiller University]{.journey-placeholder}
+:::
+
+::: {.journey-text}
+<!-- Entwurf -->
+I studied sociology, philosophy, and German studies at Friedrich Schiller University Jena, with a scholarship from the Friedrich Ebert Foundation.
+:::
+:::
+
+::: {.journey-milestones}
+- [Degree]{.ms-tag .degree} **2007** Magister Artium in Sociology, Philosophy, and German Studies, Friedrich Schiller University Jena
+- [Award]{.ms-tag .award} **2004–07** Scholarship holder, Friedrich Ebert Foundation
+:::
+:::
+
+<!-- ===================================================================== -->
+::: {.journey-chapter}
+[1983 – 2002]{.journey-when}
+
+### Where it all began: Schmalkalden
+
+::: {.journey-body}
+::: {.journey-image}
+[Image: Schmalkalden, Thuringia]{.journey-placeholder}
+:::
+
+::: {.journey-text}
+<!-- Entwurf -->
+I was born in 1983 in Schmalkalden, Thuringia, and went to school there until my Abitur.
+:::
+:::
+
+::: {.journey-milestones}
+- [Degree]{.ms-tag .degree} **2002** Abitur, Philipp-Melanchthon-Gymnasium Schmalkalden
+- [Award]{.ms-tag .award} **2001** Admitted to the Deutsche SchülerAkademie
+- [Born]{.ms-tag} **1983** Born in Schmalkalden, Thuringia
+:::
+:::
+
+:::
+
+```{=html}
+<script>
+// Fade chapters in while scrolling (skipped if the user prefers reduced motion)
+(() => {
+  const chapters = document.querySelectorAll(".journey-chapter");
+  if (!("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  chapters.forEach((el) => el.classList.add("journey-hidden"));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.remove("journey-hidden");
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  chapters.forEach((el) => io.observe(el));
+})();
+</script>
+```

@@ -1,0 +1,32 @@
+```{=html}
+<%
+  // Escape text, then underline "Andreas Haupt" in the author list
+  const esc = (s) => String(s ?? "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const highlight = (s) => esc(s).replace(/Andreas Haupt/g, '<span class="pub-me">Andreas Haupt</span>');
+  const n = items.length;
+%>
+<div class="pub-list">
+<% items.forEach((item, i) => { %>
+  <article class="pub-item<%= item.figure ? '' : ' pub-no-figure' %>" <%= metadataAttrs(item) %>>
+    <div class="pub-num"><%= n - i %></div>
+    <div class="pub-cover">
+      <% if (item.cover) { %><img src="<%= esc(item.cover) %>" alt="<%= esc(item.venue) %>" loading="lazy"><% } else { %><div class="pub-cover-placeholder"><%= esc(item.venue) %></div><% } %>
+    </div>
+    <div class="pub-text">
+      <div class="pub-title"><span class="pub-year">[<%= item.year %>]</span> <%= esc(item.title) %></div>
+      <div class="pub-authors"><%= highlight(item.authors) %></div>
+      <div class="pub-venue"><%= esc(item.venue) %></div>
+      <div class="pub-links">
+        <% if (item.doi) { %><a href="https://doi.org/<%= esc(item.doi) %>">link</a><% } %>
+        <% if (item.pdf) { %><a href="<%= esc(item.pdf) %>">pdf</a><% } %>
+        <% if (item.code) { %><a href="<%= esc(item.code) %>">code</a><% } %>
+      </div>
+    </div>
+    <% if (item.figure) { %>
+    <div class="pub-figure"><img src="<%= esc(item.figure) %>" alt="" loading="lazy"></div>
+    <% } %>
+  </article>
+<% }); %>
+</div>
+```

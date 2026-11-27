@@ -1,0 +1,219 @@
+# Publications, newest first. New entries go at the TOP.
+# Numbering is automatic (oldest = 1), see publications.ejs.
+#
+# Fields:
+#   title, authors, year, venue   required
+#   doi, pdf, code                optional links
+#   cover                         image in images/pubs/covers/ (per journal, reusable)
+#   figure                        image in images/pubs/figures/ (one per paper, optional)
+
+- title: "A New Framework for Estimation of Unconditional Quantile Treatment Effects: The Residualized Quantile Regression (RQR) Model"
+  authors: "Nicolai T. Borgen, Andreas Haupt, Øyvind N. Wiborg"
+  year: 2026
+  venue: "Sociological Methodology"
+  cover: images/pubs/covers/sociological_methodology.png
+  doi: "10.1177/00811750261450139"
+
+- title: "The Payroll Tax Contribution Limit and Women's Labor Market Outcomes"
+  authors: "Manuel Schechtl, Andreas Haupt"
+  year: 2025
+  venue: "Journal of Marriage and Family"
+  cover: images/pubs/covers/jmf.gif
+  doi: "10.1111/jomf.13055"
+
+- title: "How Gender Differences in Informal Networking Result in Unequal Access to Interorganizational R&D Projects"
+  authors: "Philip Roth, Andreas Haupt"
+  year: 2025
+  venue: "Innovation: The European Journal of Social Science Research"
+  cover: images/pubs/covers/innovation.webp
+  doi: "10.1080/13511610.2024.2380368"
+
+- title: "Beruf und Sozialstrukturanalyse – Perspektiven, Funktionen, Ungleichheit"
+  authors: "Christian Ebner, Andreas Haupt"
+  year: 2025
+  venue: "Handbuch Sozialstrukturanalyse"
+  doi: "10.1007/978-3-658-39759-3_44-1"
+  cover: images/pubs/covers/handbuch.png
+
+- title: "Betriebe und soziale Ungleichheit"
+  authors: "Andreas Haupt, Christian Ebner"
+  year: 2024
+  venue: "Handbuch Sozialstrukturanalyse"
+  doi: "10.1007/978-3-658-39745-6_45"
+  cover: images/pubs/covers/handbuch.png
+
+- title: "Methoden der Sozialstrukturforschung – Unterscheiden und Vergleichen"
+  authors: "Marvin Bürmann, Jule Adriaans, Andreas Haupt, Christian Schneickert"
+  year: 2024
+  venue: "Handbuch Sozialstrukturanalyse"
+  doi: "10.1007/978-3-658-39745-6_21"
+  cover: images/pubs/covers/handbuch.png
+
+- title: "Who Profits from Occupational Licensing?"
+  authors: "Andreas Haupt"
+  year: 2023
+  venue: "American Sociological Review"
+  doi: "10.1177/00031224231207395"
+  code: "https://osf.io/q6chw/"
+  cover: images/pubs/covers/asr.gif
+
+- title: "The Gendered Division of Cognitive Household Labor, Mental Load, and Family–Work Conflict in European Countries"
+  authors: "Andreas Haupt, Dafna Gelbgiser"
+  year: 2023
+  venue: "European Societies"
+  cover: images/pubs/covers/european_societies.webp
+  doi: "10.1080/14616696.2023.2271963"
+  code: "https://osf.io/rvafg/"
+
+- title: "Quantile Regression Estimands and Models: Revisiting the Motherhood Wage Penalty Debate"
+  authors: "Nicolai T. Borgen, Andreas Haupt, Øyvind N. Wiborg"
+  year: 2023
+  venue: "European Sociological Review"
+  cover: images/pubs/covers/european_sociology_review.jpeg
+  doi: "10.1093/esr/jcac052"
+
+- title: "Long-Term Trends in the Gender Income Gap within Couples: West Germany, 1978–2011"
+  authors: "Andreas Haupt, Susanne Strauß"
+  year: 2022
+  venue: "Social Politics"
+  doi: "10.1093/sp/jxac019"
+  pdf: "https://academic.oup.com/sp/article-pdf/29/3/980/45858508/jxac019.pdf"
+  cover: images/pubs/covers/socpol.gif
+
+- title: "The Fundamental Role of Tax Systems in the Relationship between Workfare and Inequality in the Lower Half of the Income Distribution"
+  authors: "Barbara Binder, Andreas Haupt"
+  year: 2022
+  venue: "Research in Social Stratification and Mobility"
+  doi: "10.1016/j.rssm.2022.100712"
+  cover: images/pubs/covers/rssm.jpg
+
+- title: "Payroll Exempt Labor Incomes Increase Inequality at the Top"
+  authors: "Andreas Haupt, Gerd Nollmann"
+  year: 2022
+  venue: "Social Forces"
+  doi: "10.1093/sf/soab133"
+  pdf: "https://academic.oup.com/sf/advance-article-pdf/doi/10.1093/sf/soab133/41025788/soab133.pdf"
+  cover: images/pubs/covers/socforces.jpg
+
+- title: "Occupations and Inequality: Theoretical Perspectives and Mechanisms"
+  authors: "Andreas Haupt, Christian Ebner"
+  year: 2020
+  venue: "Kölner Zeitschrift für Soziologie und Sozialpsychologie"
+  doi: "10.1007/s11577-020-00685-0"
+  cover: images/pubs/covers/kzfss.png
+
+- title: "Occupations and Social Inequality: Introduction and Contents of the Special Issue"
+  authors: "Christian Ebner, Andreas Haupt, Britta Matthes"
+  year: 2020
+  venue: "Kölner Zeitschrift für Soziologie und Sozialpsychologie"
+  doi: "10.1007/s11577-020-00675-2"
+  cover: images/pubs/covers/kzfss.png
+
+- title: "Einkommensreichtum in Deutschland zwischen 1993 und 2014"
+  authors: "Andreas Haupt"
+  year: 2019
+  venue: "Schriftenreihe der Jungen Akademie der Wissenschaften und der Literatur Mainz"
+  cover: images/pubs/covers/junge_akademie.jpg
+
+- title: "Selbstselektion bei der Analyse von Kontexteffekten in der Bildungsforschung. Eine Illustration des Propensity-Score-Matchings"
+  authors: "Felix Wolter, Andreas Haupt"
+  year: 2019
+  venue: "In: J.-M. Lorenzen, L.-M. Schmidt, D. Zifonun (Hg.), Methoden und Methodologien der Bildungsforschung. Beltz Juventa"
+  cover: images/pubs/covers/methoden_bildungsforschung.jpg
+
+- title: "Is Occupational Licensing More Beneficial for Women than for Men? The Case of Germany, 1993/2015"
+  authors: "Nils Witte, Andreas Haupt"
+  year: 2019
+  venue: "European Sociological Review"
+  cover: images/pubs/covers/european_sociology_review.jpeg
+  doi: "10.1093/esr/jcz060"
+  pdf: "https://academic.oup.com/esr/advance-article-pdf/doi/10.1093/esr/jcz060/30745990/jcz060.pdf"
+
+- title: "The Long Road to Economic Independence of German Women, 1973 to 2011"
+  authors: "Andreas Haupt"
+  year: 2019
+  venue: "Socius"
+  cover: images/pubs/covers/socius.png
+  doi: "10.1177/2378023118818740"
+  pdf: "https://journals.sagepub.com/doi/pdf/10.1177/2378023118818740"
+  code: "https://github.com/HauptSoc/EconIndep"
+
+- title: "Berufe und Arbeitsmarkt"
+  authors: "Martin Abraham, Andreas Damelang, Andreas Haupt"
+  year: 2018
+  venue: "Arbeitsmarktsoziologie. Probleme, Theorien, empirische Befunde"
+  doi: "10.1007/978-3-658-02256-3"
+  pdf: "https://link.springer.com/content/pdf/10.1007%2F978-3-658-02256-3.pdf"
+  cover: images/pubs/covers/amsoz.jpg
+
+- title: "Wohlstand für alle? Die Entwicklung einkommensschwacher Haushalte seit 2005"
+  authors: "Barbara Binder, Andreas Haupt"
+  year: 2018
+  venue: "WSI-Mitteilungen"
+  cover: images/pubs/covers/wsi.png
+  doi: "10.5771/0342-300X-2018-5-358"
+  pdf: "https://www.nomos-elibrary.de/10.5771/0342-300X-2018-5-358.pdf"
+
+- title: "Economic Consequences of Occupational Deregulation: Natural Experiment in the German Crafts"
+  authors: "Andreas Damelang, Andreas Haupt, Martin Abraham"
+  year: 2018
+  venue: "Acta Sociologica"
+  doi: "10.1177/0001699316688513"
+  pdf: "https://journals.sagepub.com/doi/pdf/10.1177/0001699316688513"
+  cover: images/pubs/covers/acta.jpg
+
+- title: "Die Schere öffnet sich. Neuer Einkommensreichtum im wiedervereinigten Deutschland"
+  authors: "Andreas Haupt, Gerd Nollmann"
+  year: 2017
+  venue: "Kölner Zeitschrift für Soziologie und Sozialpsychologie"
+  doi: "10.1007/s11577-017-0482-x"
+  cover: images/pubs/covers/kzfss.png
+
+- title: "Warum mehr Armut in Deutschland?"
+  authors: "Barbara Lange, Andreas Haupt, Gerd Nollmann, Hermann Strasser"
+  year: 2016
+  venue: "In: Understanding Inequality: Social Costs and Benefits. Springer VS"
+  doi: "10.1007/978-3-658-11663-7_15"
+  cover: images/pubs/covers/undinequ.jpg
+
+- title: "Erhöhen berufliche Lizenzen Verdienste und die Verdienstungleichheit?"
+  authors: "Andreas Haupt"
+  year: 2016
+  venue: "Zeitschrift für Soziologie"
+  cover: images/pubs/covers/zfs.jpg
+  doi: "10.1515/zfsoz-2015-1002"
+
+- title: "Zugang zu Berufen und Lohnungleichheit in Deutschland"
+  authors: "Andreas Haupt"
+  year: 2016
+  venue: "Monographie. Springer VS"
+  doi: "10.1007/978-3-658-11296-7"
+  cover: images/pubs/covers/zugang.jpg
+
+- title: "Wachsende Lohnungleichheit in Deutschland. Eine berufsspezifische Perspektive"
+  authors: "Andreas Haupt"
+  year: 2015
+  venue: "GWP – Gesellschaft. Wirtschaft. Politik"
+  cover: images/pubs/covers/gwp.jpg
+  doi: "10.3224/gwp.v64i1.18253"
+
+- title: "Warum werden immer mehr Haushalte von Armut gefährdet? Zur Erklärung erhöhter Armutsrisikoquoten mit unbedingten Quantilregressionen"
+  authors: "Andreas Haupt, Gerd Nollmann"
+  year: 2014
+  venue: "Kölner Zeitschrift für Soziologie und Sozialpsychologie"
+  doi: "10.1007/s11577-014-0287-0"
+  cover: images/pubs/covers/kzfss.png
+
+- title: "(Un)Gleichheit durch soziale Schließung. Effekte offener und geschlossener Teilarbeitsmärkte auf die Lohnverteilung in Deutschland"
+  authors: "Andreas Haupt"
+  year: 2012
+  venue: "Kölner Zeitschrift für Soziologie und Sozialpsychologie"
+  doi: "10.1007/s11577-012-0183-4"
+  cover: images/pubs/covers/kzfss.png
+
+- title: "The Asymmetry of Praise and Blame: Distinguishing between Moral Evaluation Effects and Scenario Effects"
+  authors: "Andreas Haupt, Tobias Uske"
+  year: 2012
+  venue: "Journal of Cognition and Culture"
+  cover: images/pubs/covers/cognition_and_culture.webp
+  doi: "10.1163/156853712x633929"

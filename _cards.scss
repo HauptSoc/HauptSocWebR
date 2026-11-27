@@ -1,4 +1,4 @@
-// Shared tile/card grid used by research.qmd and team.qmd.
+// Shared tile/card grid used by team.qmd.
 // Imported into both theme-light.scss and theme-dark.scss, so colors below
 // are resolved against whichever $body-bg / $primary / $body-color are
 // active for that theme.
@@ -60,4 +60,102 @@
 .person-card .person-period {
   font-size: 0.85rem;
   opacity: 0.7;
+}
+
+// Publications list (publications.qmd / publications.ejs)
+
+.pub-list {
+  margin: 1.5rem 0 2rem;
+}
+
+.pub-item {
+  display: grid;
+  grid-template-columns: 2.2rem 80px 1fr 260px;
+  gap: 1.25rem;
+  align-items: start;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid rgba($body-color, 0.1);
+}
+
+.pub-item.pub-no-figure {
+  grid-template-columns: 2.2rem 80px 1fr;
+}
+
+.pub-num {
+  font-family: $font-family-serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: $primary;
+  text-align: right;
+  line-height: 1.2;
+}
+
+.pub-cover img,
+.pub-cover-placeholder {
+  width: 80px;
+  border-radius: 0.2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.pub-cover-placeholder {
+  aspect-ratio: 3 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem;
+  font-size: 0.6rem;
+  line-height: 1.2;
+  text-align: center;
+  font-family: $font-family-serif;
+  color: $primary;
+  background-color: mix($body-bg, $primary, 90%);
+}
+
+.pub-title {
+  font-family: $font-family-serif;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.pub-year {
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.pub-authors {
+  margin-top: 0.3rem;
+}
+
+.pub-me {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.pub-venue {
+  font-style: italic;
+  font-weight: 600;
+}
+
+.pub-links a {
+  font-variant: small-caps;
+  margin-right: 0.6rem;
+}
+
+.pub-figure img {
+  width: 100%;
+  border-radius: 0.2rem;
+}
+
+@media (max-width: 767.98px) {
+  .pub-item,
+  .pub-item.pub-no-figure {
+    grid-template-columns: 2rem 60px 1fr;
+  }
+  .pub-cover img,
+  .pub-cover-placeholder {
+    width: 60px;
+  }
+  .pub-figure {
+    grid-column: 2 / -1;
+  }
 }

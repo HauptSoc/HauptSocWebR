@@ -4,6 +4,8 @@ project:
   render:
     - "*.qmd"
     - "!archive/"
+  resources:
+    - "images/pubs/**"
 
 execute:
   freeze: auto
@@ -14,14 +16,12 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - href: research.qmd
-        text: Research
       - href: publications.qmd
         text: Publications
       - href: team.qmd
         text: Team
-      - href: cv.qmd
-        text: CV
+      - href: journey.qmd
+        text: My Journey
 
 format:
   html:
