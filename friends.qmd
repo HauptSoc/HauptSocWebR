@@ -1,27 +1,34 @@
 ---
-title: "Team"
+title: "Friends along the way"
+subtitle: "The people I have written, thought, and argued with, arranged around Karlsruhe."
+aliases:
+  - team.html
+page-layout: article
+include-in-header:
+  text: |
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/js-yaml@4/dist/js-yaml.min.js"></script>
 ---
 
-Menschen, mit denen ich aktuell oder in der Vergangenheit zusammengearbeitet habe — ohne Rangfolge oder Gruppierung.
+<!--
+Data: friends.yml (people, places, extra relations). Joint publications come
+from publications.yml automatically. Drawing: js/friends-network.js.
+-->
 
-<!-- Struktur-Vorlage: eine Karte pro Person, alle gleichwertig dargestellt.
-     Foto ist optional (person-photo weglassen, wenn keins vorhanden ist). -->
+Every symbol is a person; lines are joint publications (dotted lines: other
+connections). The map is centred on Germany and only gives a rough sense of
+place. Countries with three or more people collapse into one node when zoomed
+out; zooming into a country opens it. The slider moves people from the map
+towards rings of social distance around Karlsruhe. Hover for details, click
+to pin, Ctrl + scroll to zoom.
 
-::: {.person-grid}
-
-::: {.person-card}
-**Name Beispiel** <br>
-<span class="person-period">Institution, 2020–2023</span>
+::: {.column-page}
+<div id="friends-network"><p>Loading the network …</p></div>
 :::
 
-::: {.person-card}
-**Name Beispiel 2** <br>
-<span class="person-period">Institution, seit 2024</span>
-:::
+## Everyone, by workplace
 
-::: {.person-card}
-**Name Beispiel 3** <br>
-<span class="person-period">Institution, 2018–2019</span>
-:::
+<div id="friends-list"></div>
 
-:::
+<script src="js/friends-network.js"></script>
