@@ -6,6 +6,10 @@ project:
     - "!archive/"
   resources:
     - "images/pubs/**"
+    - "images/friends/**"
+    - "js/**"
+    - "friends.yml"
+    - "publications.yml"
 
 execute:
   freeze: auto
@@ -18,8 +22,8 @@ website:
         text: Home
       - href: publications.qmd
         text: Publications
-      - href: team.qmd
-        text: Team
+      - href: friends.qmd
+        text: Friends along the way
       - href: journey.qmd
         text: My Journey
 

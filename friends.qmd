@@ -1,0 +1,34 @@
+---
+title: "Friends along the way"
+subtitle: "The people I have written, thought, and argued with, arranged around Karlsruhe."
+aliases:
+  - team.html
+page-layout: article
+include-in-header:
+  text: |
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/js-yaml@4/dist/js-yaml.min.js"></script>
+---
+
+<!--
+Data: friends.yml (people, places, extra relations). Joint publications come
+from publications.yml automatically. Drawing: js/friends-network.js.
+-->
+
+Every symbol is a person; lines are joint publications (dotted lines: other
+connections). The map is centred on Germany and only gives a rough sense of
+place. Countries with three or more people collapse into one node when zoomed
+out; zooming into a country opens it. The slider moves people from the map
+towards rings of social distance around Karlsruhe. Hover for details, click
+to pin, Ctrl + scroll to zoom.
+
+::: {.column-page}
+<div id="friends-network"><p>Loading the network …</p></div>
+:::
+
+## Everyone, by workplace
+
+<div id="friends-list"></div>
+
+<script src="js/friends-network.js"></script>

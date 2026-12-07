@@ -1,0 +1,371 @@
+# =============================================================================
+# Daten für "Friends along the way" (friends.qmd)
+# =============================================================================
+#
+# SO FUNKTIONIERT ES
+# * Co-Autor:innen und gemeinsame Paper werden AUTOMATISCH aus publications.yml
+#   gelesen. Hier muss nur stehen, WO eine Person arbeitet (plus Foto/Link).
+#   Der Name muss zum Namen in publications.yml passen (Vor- + Nachname
+#   genügen, Mittelinitialen und Groß-/Kleinschreibung sind egal). Abweichende
+#   Schreibweisen unter `aliases` eintragen.
+# * Weitere Personen (ohne gemeinsames Paper) einfach als neuen Eintrag unter
+#   `people` ergänzen und unter `relations` mit dir oder anderen verbinden.
+# * Co-Autor:innen, die in publications.yml stehen, aber hier fehlen, werden
+#   in der Browser-Konsole (F12) als Warnung aufgelistet.
+#
+# FELDER PRO PERSON
+#   id           eindeutige Kennung, klein, ohne Umlaute (z. B. erika-mustermann)
+#   name         Anzeigename
+#   aliases      optional: weitere Schreibweisen in publications.yml
+#   institution  Institution; unit = Institut/Lehrstuhl (optional)
+#   city, country
+#   lat, lon     Koordinaten des Arbeitsorts (Google Maps: Rechtsklick auf den
+#                Ort -> erste Zeile kopieren, z. B. "59.940, 10.722")
+#   url          Profilseite (Klick auf das Symbol öffnet sie)
+#   photo        optional: Bild in images/friends/ (quadratisch-ish, ~300 px).
+#                Fehlt es, wird beim Hover das Personensymbol gezeigt.
+#   distance     optional: soziale Distanz des Arbeitsorts zu dir (1-4)
+#                  1 = KIT / Karlsruhe
+#                  2 = Deutschland
+#                  3 = Europa & Nachbarschaft (inkl. Israel)
+#                  4 = Übersee
+#                Ohne Angabe wird sie aus `country` abgeleitet (KIT-Personen
+#                bitte mit distance: 1 markieren).
+#   note         optional, erscheint im Hover-Text
+#
+# BEZIEHUNGEN (relations)
+#   Gemeinsame Paper erzeugen Verbindungen automatisch. Zusätzliche
+#   Verbindungen (Projekte, Betreuung, Freundschaft ...) hier eintragen:
+#     - from: id-a
+#       to: id-b
+#       label: "Gemeinsames DFG-Projekt"   # optional, erscheint im Hover-Text
+#   `andreas-haupt` ist deine eigene id.
+# =============================================================================
+
+me:
+  id: andreas-haupt
+  name: "Andreas Haupt"
+  institution: "Karlsruhe Institute of Technology (KIT)"
+  unit: "Department of Sociology / Computational Social Science"
+  city: "Karlsruhe"
+  country: "Germany"
+  lat: 49.012
+  lon: 8.416
+  photo: images/friends/andreas-haupt.jpg
+
+people:
+
+  # --- KIT / Karlsruhe --------------------------------------------------------
+  - id: gerd-nollmann
+    name: "Gerd Nollmann"
+    institution: "Karlsruhe Institute of Technology (KIT)"
+    unit: "Department of Sociology"
+    city: "Karlsruhe"
+    country: "Germany"
+    lat: 49.012
+    lon: 8.416
+    url: "https://www.soziologie.kit.edu/MitarbeiterInnen_Nollmann.php"
+    distance: 1
+
+  - id: tobias-uske
+    name: "Tobias Uske"
+    institution: "Karlsruhe Institute of Technology (KIT)"   # TODO: aktueller Arbeitsort unbekannt
+    city: "Karlsruhe"
+    country: "Germany"
+    lat: 49.012
+    lon: 8.416
+    distance: 1
+
+  # --- Deutschland ------------------------------------------------------------
+  - id: barbara-binder
+    name: "Barbara Binder"
+    aliases: ["Barbara Lange"]   # TODO: bitte prüfen, ob dieselbe Person
+    institution: "GESIS – Leibniz Institute for the Social Sciences"
+    city: "Mannheim"
+    country: "Germany"
+    lat: 49.487
+    lon: 8.466
+    url: "https://www.gesis.org/"
+    photo: images/friends/barbara-binder.jpg
+
+  - id: felix-wolter
+    name: "Felix Wolter"
+    institution: "Johannes Gutenberg University Mainz"
+    unit: "Institute of Sociology"
+    city: "Mainz"
+    country: "Germany"
+    lat: 49.992
+    lon: 8.241
+    url: "https://www.soziologie.uni-mainz.de/"
+    photo: images/friends/felix-wolter.jpg
+
+  - id: nils-witte
+    name: "Nils Witte"
+    institution: "Federal Institute for Population Research (BiB)"
+    city: "Wiesbaden"
+    country: "Germany"
+    lat: 50.082
+    lon: 8.240
+    url: "https://www.bib.bund.de/"
+    photo: images/friends/nils-witte.jpg
+
+  - id: susanne-strauss
+    name: "Susanne Strauß"
+    institution: "University of Konstanz"
+    unit: "Department of Sociology"
+    city: "Konstanz"
+    country: "Germany"
+    lat: 47.690
+    lon: 9.188
+    url: "https://www.soziologie.uni-konstanz.de/en/strauss/team/prof-dr-susanne-strauss/"
+    photo: images/friends/susanne-strauss.jpg
+
+  - id: martin-abraham
+    name: "Martin Abraham"
+    institution: "Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)"
+    unit: "Chair of Sociology"
+    city: "Nuremberg"
+    country: "Germany"
+    lat: 49.449
+    lon: 11.082
+    url: "https://www.soziologie.rw.fau.de/"
+    photo: images/friends/martin-abraham.jpg
+
+  - id: andreas-damelang
+    name: "Andreas Damelang"
+    institution: "Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)"
+    unit: "Chair of Sociology"
+    city: "Nuremberg"
+    country: "Germany"
+    lat: 49.449
+    lon: 11.082
+    url: "https://www.soziologie.rw.fau.de/"
+    photo: images/friends/andreas-damelang.jpg
+
+  - id: britta-matthes
+    name: "Britta Matthes"
+    institution: "Institute for Employment Research (IAB)"
+    city: "Nuremberg"
+    country: "Germany"
+    lat: 49.446
+    lon: 11.083
+    url: "https://www.iab.de/"
+    photo: images/friends/britta-matthes.jpg
+
+  - id: hermann-strasser
+    name: "Hermann Strasser"
+    institution: "University of Duisburg-Essen"
+    unit: "Institute of Sociology (emeritus)"
+    city: "Duisburg"
+    country: "Germany"
+    lat: 51.464
+    lon: 6.790
+    url: "https://www.uni-due.de/soziologie/"
+    photo: images/friends/hermann-strasser.jpg
+
+  - id: philip-roth
+    name: "Philip Roth"
+    institution: "TH Köln – University of Applied Sciences"
+    unit: "Faculty of Applied Social Sciences"
+    city: "Cologne"
+    country: "Germany"
+    lat: 50.923
+    lon: 6.959
+    url: "https://philip-roth.github.io"
+    photo: images/friends/philip-roth.jpg
+
+  - id: marvin-buermann
+    name: "Marvin Bürmann"
+    institution: "Bielefeld University"
+    unit: "Faculty of Sociology"
+    city: "Bielefeld"
+    country: "Germany"
+    lat: 52.037
+    lon: 8.494
+    url: "https://www.uni-bielefeld.de/fakultaeten/soziologie/fakultaet/personen/buermann/"
+    photo: images/friends/marvin-buermann.jpg
+
+  - id: jule-adriaans
+    name: "Jule Adriaans"
+    institution: "Bielefeld University"
+    unit: "Faculty of Sociology"
+    city: "Bielefeld"
+    country: "Germany"
+    lat: 52.037
+    lon: 8.494
+    url: "https://uni-bielefeld.de/fakultaeten/soziologie/forschung/isjr"
+
+  - id: christian-ebner
+    name: "Christian Ebner"
+    institution: "Technische Universität Braunschweig"
+    unit: "Institute of Sociology"
+    city: "Braunschweig"
+    country: "Germany"
+    lat: 52.274
+    lon: 10.526
+    url: "https://www.tu-braunschweig.de/sao/arbeit/team/ebner"
+    photo: images/friends/christian-ebner.jpg
+
+  - id: christian-schneickert
+    name: "Christian Schneickert"
+    institution: "Otto von Guericke University Magdeburg"
+    unit: "Institute of Sociology"
+    city: "Magdeburg"
+    country: "Germany"
+    lat: 52.139
+    lon: 11.646
+    url: "https://soz.ovgu.de/Schneickert.html"
+    photo: images/friends/christian-schneickert.jpg
+
+  # --- Europa & Nachbarschaft -------------------------------------------------
+  - id: nicolai-borgen
+    name: "Nicolai T. Borgen"
+    institution: "University of Oslo"
+    unit: "Department of Special Needs Education"
+    city: "Oslo"
+    country: "Norway"
+    lat: 59.940
+    lon: 10.722
+    url: "https://www.uv.uio.no/isp/english/people/aca/nicolabo/"
+    photo: images/friends/nicolai-borgen.jpg
+
+  - id: oyvind-wiborg
+    name: "Øyvind N. Wiborg"
+    institution: "University of Oslo"
+    unit: "Department of Sociology and Human Geography"
+    city: "Oslo"
+    country: "Norway"
+    lat: 59.940
+    lon: 10.722
+    url: "https://www.sv.uio.no/iss/english/people/aca/oyvindnw/"
+    photo: images/friends/oyvind-wiborg.jpg
+
+  - id: dafna-gelbgiser
+    name: "Dafna Gelbgiser"
+    institution: "Tel Aviv University"
+    unit: "Department of Labor Studies"
+    city: "Tel Aviv"
+    country: "Israel"
+    lat: 32.113
+    lon: 34.804
+    url: "https://english.tau.ac.il/profile/dgelbgiser"
+    photo: images/friends/dafna-gelbgiser.jpg
+
+  # --- Übersee ----------------------------------------------------------------
+  - id: manuel-schechtl
+    name: "Manuel Schechtl"
+    institution: "University of North Carolina at Chapel Hill"
+    unit: "Department of Public Policy"
+    city: "Chapel Hill, NC"
+    country: "USA"
+    lat: 35.905
+    lon: -79.047
+    url: "https://schechtl.github.io"
+    photo: images/friends/manuel-schechtl.jpg
+
+  # --- Institut für Soziologie, KIT (Team-Liste) ------------------------------
+  - id: sven-banisch
+    name: "Sven Banisch"
+    institution: "Karlsruhe Institute of Technology (KIT)"
+    unit: "Institute for Sociology and Computational Social Science"
+    city: "Karlsruhe"
+    country: "Germany"
+    lat: 49.012
+    lon: 8.416
+    url: "https://sociology.itz.kit.edu/english/21_81.php"
+    distance: 1
+
+  - id: veronika-batzdorfer
+    name: "Veronika Batzdorfer"
+    institution: "Karlsruhe Institute of Technology (KIT)"
+    unit: "Institute for Sociology and Computational Social Science"
+    city: "Karlsruhe"
+    country: "Germany"
+    lat: 49.012
+    lon: 8.416
+    url: "https://batzdorfer.org"
+    photo: images/friends/veronika-batzdorfer.jpg
+    distance: 1
+
+  - id: sophia-horn
+    name: "Sophia Horn"
+    institution: "Karlsruhe Institute of Technology (KIT)"
+    unit: "Institute for Sociology and Computational Social Science"
+    city: "Karlsruhe"
+    country: "Germany"
+    lat: 49.012
+    lon: 8.416
+    url: "https://sociology.itz.kit.edu/english/21_137.php"
+    photo: images/friends/sophia-horn.jpg
+    distance: 1
+
+  - id: andreas-reitenbach
+    name: "Andreas Reitenbach"
+    institution: "Karlsruhe Institute of Technology (KIT)"
+    unit: "Institute for Sociology and Computational Social Science"
+    city: "Karlsruhe"
+    country: "Germany"
+    lat: 49.012
+    lon: 8.416
+    url: "https://sociology.itz.kit.edu/english/21_82.php"
+    distance: 1
+
+  - id: fabio-sartori
+    name: "Fabio Sartori"
+    institution: "Karlsruhe Institute of Technology (KIT)"
+    unit: "Institute for Sociology and Computational Social Science"
+    city: "Karlsruhe"
+    country: "Germany"
+    lat: 49.012
+    lon: 8.416
+    url: "https://sociology.itz.kit.edu/english/21_80.php"
+    photo: images/friends/fabio-sartori.jpg
+    distance: 1
+
+  - id: anja-reinke
+    name: "Anja Reinke"
+    institution: "Karlsruhe Institute of Technology (KIT)"
+    unit: "Institute for Sociology and Computational Social Science (Assistance)"
+    city: "Karlsruhe"
+    country: "Germany"
+    lat: 49.012
+    lon: 8.416
+    url: "https://sociology.itz.kit.edu/english/21_84.php"
+    photo: images/friends/anja-reinke.jpg
+    distance: 1
+
+  - id: michael-maes
+    name: "Michael Maes"
+    institution: "Karlsruhe Institute of Technology (KIT)"
+    unit: "Institute of Technology Futures, Sociology and Computational Social Science"
+    city: "Karlsruhe"
+    country: "Germany"
+    lat: 49.012
+    lon: 8.416
+    url: "https://infodemics.info/summerschool23/speaker/michaelmaes/"
+    photo: images/friends/michael-maes.jpg
+    distance: 1
+
+# Zusätzliche Verbindungen, die sich NICHT aus gemeinsamen Papern ergeben.
+relations:
+  - from: andreas-haupt
+    to: sven-banisch
+    label: "Kolleg:in am KIT-Institut"
+  - from: andreas-haupt
+    to: veronika-batzdorfer
+    label: "Kolleg:in am KIT-Institut"
+  - from: andreas-haupt
+    to: sophia-horn
+    label: "Kolleg:in am KIT-Institut"
+  - from: andreas-haupt
+    to: andreas-reitenbach
+    label: "Kolleg:in am KIT-Institut"
+  - from: andreas-haupt
+    to: fabio-sartori
+    label: "Kolleg:in am KIT-Institut"
+  - from: andreas-haupt
+    to: anja-reinke
+    label: "Kolleg:in am KIT-Institut"
+  - from: andreas-haupt
+    to: michael-maes
+    label: "Kolleg:in am KIT-Institut"
