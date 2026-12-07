@@ -32,6 +32,8 @@
 #                Ohne Angabe wird sie aus `country` abgeleitet (KIT-Personen
 #                bitte mit distance: 1 markieren).
 #   note         optional, erscheint im Hover-Text
+#   groups       optional: Liste der Gruppen-Codes (siehe `groups` unten), z. B. [1, 4].
+#                Gruppen überschneiden sich. Personen ohne Code sind immer sichtbar.
 #
 # BEZIEHUNGEN (relations)
 #   Gemeinsame Paper erzeugen Verbindungen automatisch. Zusätzliche
@@ -41,6 +43,17 @@
 #       label: "Gemeinsames DFG-Projekt"   # optional, erscheint im Hover-Text
 #   `andreas-haupt` ist deine eigene id.
 # =============================================================================
+
+# Gruppen für die Filter-Checkboxen auf der Karte (code = Zahl, label = Anzeige).
+groups:
+  - code: 1
+    label: "(ehem.) Kolleg:innen am KIT"
+  - code: 2
+    label: "Vorstand Sektion Sozialstruktur und soziale Ungleichheit"
+  - code: 3
+    label: "Vorstand FIBuS"
+  - code: 4
+    label: "Forschungsprojekte"
 
 me:
   id: andreas-haupt
@@ -58,6 +71,7 @@ people:
   # --- KIT / Karlsruhe --------------------------------------------------------
   - id: gerd-nollmann
     name: "Gerd Nollmann"
+    groups: [1]
     institution: "Karlsruhe Institute of Technology (KIT)"
     unit: "Department of Sociology"
     city: "Karlsruhe"
@@ -69,16 +83,17 @@ people:
 
   - id: tobias-uske
     name: "Tobias Uske"
-    institution: "Karlsruhe Institute of Technology (KIT)"   # TODO: aktueller Arbeitsort unbekannt
-    city: "Karlsruhe"
+    groups: [4]
+    institution: "Finanzamt Suhl"
+    city: "Suhl"
     country: "Germany"
-    lat: 49.012
-    lon: 8.416
-    distance: 1
+    lat: 50.610
+    lon: 10.693
 
   # --- Deutschland ------------------------------------------------------------
   - id: barbara-binder
     name: "Barbara Binder"
+    groups: [1, 4]
     aliases: ["Barbara Lange"]   # TODO: bitte prüfen, ob dieselbe Person
     institution: "GESIS – Leibniz Institute for the Social Sciences"
     city: "Mannheim"
@@ -90,17 +105,17 @@ people:
 
   - id: felix-wolter
     name: "Felix Wolter"
-    institution: "Johannes Gutenberg University Mainz"
-    unit: "Institute of Sociology"
-    city: "Mainz"
+    groups: [1, 4]
+    institution: "LMU München"
+    city: "Munich"
     country: "Germany"
-    lat: 49.992
-    lon: 8.241
-    url: "https://www.soziologie.uni-mainz.de/"
+    lat: 48.150
+    lon: 11.580
     photo: images/friends/felix-wolter.jpg
 
   - id: nils-witte
     name: "Nils Witte"
+    groups: [1, 4]
     institution: "Federal Institute for Population Research (BiB)"
     city: "Wiesbaden"
     country: "Germany"
@@ -111,6 +126,7 @@ people:
 
   - id: susanne-strauss
     name: "Susanne Strauß"
+    groups: [4]
     institution: "University of Konstanz"
     unit: "Department of Sociology"
     city: "Konstanz"
@@ -122,6 +138,7 @@ people:
 
   - id: martin-abraham
     name: "Martin Abraham"
+    groups: [4]
     institution: "Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)"
     unit: "Chair of Sociology"
     city: "Nuremberg"
@@ -133,6 +150,7 @@ people:
 
   - id: andreas-damelang
     name: "Andreas Damelang"
+    groups: [4]
     institution: "Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)"
     unit: "Chair of Sociology"
     city: "Nuremberg"
@@ -144,6 +162,7 @@ people:
 
   - id: britta-matthes
     name: "Britta Matthes"
+    groups: [3, 4]
     institution: "Institute for Employment Research (IAB)"
     city: "Nuremberg"
     country: "Germany"
@@ -154,6 +173,7 @@ people:
 
   - id: hermann-strasser
     name: "Hermann Strasser"
+    groups: [4]
     institution: "University of Duisburg-Essen"
     unit: "Institute of Sociology (emeritus)"
     city: "Duisburg"
@@ -165,6 +185,7 @@ people:
 
   - id: philip-roth
     name: "Philip Roth"
+    groups: [4]
     institution: "TH Köln – University of Applied Sciences"
     unit: "Faculty of Applied Social Sciences"
     city: "Cologne"
@@ -176,6 +197,7 @@ people:
 
   - id: marvin-buermann
     name: "Marvin Bürmann"
+    groups: [4]
     institution: "Bielefeld University"
     unit: "Faculty of Sociology"
     city: "Bielefeld"
@@ -187,6 +209,7 @@ people:
 
   - id: jule-adriaans
     name: "Jule Adriaans"
+    groups: [4]
     institution: "Bielefeld University"
     unit: "Faculty of Sociology"
     city: "Bielefeld"
@@ -197,6 +220,7 @@ people:
 
   - id: christian-ebner
     name: "Christian Ebner"
+    groups: [1, 3, 4]
     institution: "Technische Universität Braunschweig"
     unit: "Institute of Sociology"
     city: "Braunschweig"
@@ -208,6 +232,7 @@ people:
 
   - id: christian-schneickert
     name: "Christian Schneickert"
+    groups: [4]
     institution: "Otto von Guericke University Magdeburg"
     unit: "Institute of Sociology"
     city: "Magdeburg"
@@ -220,6 +245,7 @@ people:
   # --- Europa & Nachbarschaft -------------------------------------------------
   - id: nicolai-borgen
     name: "Nicolai T. Borgen"
+    groups: [4]
     institution: "University of Oslo"
     unit: "Department of Special Needs Education"
     city: "Oslo"
@@ -231,6 +257,7 @@ people:
 
   - id: oyvind-wiborg
     name: "Øyvind N. Wiborg"
+    groups: [4]
     institution: "University of Oslo"
     unit: "Department of Sociology and Human Geography"
     city: "Oslo"
@@ -242,6 +269,7 @@ people:
 
   - id: dafna-gelbgiser
     name: "Dafna Gelbgiser"
+    groups: [4]
     institution: "Tel Aviv University"
     unit: "Department of Labor Studies"
     city: "Tel Aviv"
@@ -254,6 +282,7 @@ people:
   # --- Übersee ----------------------------------------------------------------
   - id: manuel-schechtl
     name: "Manuel Schechtl"
+    groups: [4]
     institution: "University of North Carolina at Chapel Hill"
     unit: "Department of Public Policy"
     city: "Chapel Hill, NC"
@@ -266,6 +295,7 @@ people:
   # --- Institut für Soziologie, KIT (Team-Liste) ------------------------------
   - id: sven-banisch
     name: "Sven Banisch"
+    groups: [1]
     institution: "Karlsruhe Institute of Technology (KIT)"
     unit: "Institute for Sociology and Computational Social Science"
     city: "Karlsruhe"
@@ -277,6 +307,7 @@ people:
 
   - id: veronika-batzdorfer
     name: "Veronika Batzdorfer"
+    groups: [1]
     institution: "Karlsruhe Institute of Technology (KIT)"
     unit: "Institute for Sociology and Computational Social Science"
     city: "Karlsruhe"
@@ -289,6 +320,7 @@ people:
 
   - id: sophia-horn
     name: "Sophia Horn"
+    groups: [1]
     institution: "Karlsruhe Institute of Technology (KIT)"
     unit: "Institute for Sociology and Computational Social Science"
     city: "Karlsruhe"
@@ -301,6 +333,7 @@ people:
 
   - id: andreas-reitenbach
     name: "Andreas Reitenbach"
+    groups: [1]
     institution: "Karlsruhe Institute of Technology (KIT)"
     unit: "Institute for Sociology and Computational Social Science"
     city: "Karlsruhe"
@@ -312,6 +345,7 @@ people:
 
   - id: fabio-sartori
     name: "Fabio Sartori"
+    groups: [1]
     institution: "Karlsruhe Institute of Technology (KIT)"
     unit: "Institute for Sociology and Computational Social Science"
     city: "Karlsruhe"
@@ -322,20 +356,9 @@ people:
     photo: images/friends/fabio-sartori.jpg
     distance: 1
 
-  - id: anja-reinke
-    name: "Anja Reinke"
-    institution: "Karlsruhe Institute of Technology (KIT)"
-    unit: "Institute for Sociology and Computational Social Science (Assistance)"
-    city: "Karlsruhe"
-    country: "Germany"
-    lat: 49.012
-    lon: 8.416
-    url: "https://sociology.itz.kit.edu/english/21_84.php"
-    photo: images/friends/anja-reinke.jpg
-    distance: 1
-
   - id: michael-maes
     name: "Michael Maes"
+    groups: [1]
     institution: "Karlsruhe Institute of Technology (KIT)"
     unit: "Institute of Technology Futures, Sociology and Computational Social Science"
     city: "Karlsruhe"
@@ -345,6 +368,118 @@ people:
     url: "https://infodemics.info/summerschool23/speaker/michaelmaes/"
     photo: images/friends/michael-maes.jpg
     distance: 1
+
+  # --- Vorstand Sektion Soziale Ungleichheit und Sozialstrukturanalyse --------
+  - id: ann-christin-bachmann
+    name: "Ann-Christin Bächmann"
+    groups: [2]
+    institution: "Institut für Arbeitsmarkt- und Berufsforschung (IAB)"
+    city: "Nuremberg"
+    country: "Germany"
+    lat: 49.447
+    lon: 11.079
+    url: "https://iab.de/mitarbeiter/b%C3%A4chmann-ann-christin/"
+    photo: images/friends/ann-christin-bachmann.jpg
+
+  - id: johannes-giesecke
+    name: "Johannes Giesecke"
+    groups: [2]
+    institution: "Humboldt-Universität zu Berlin"
+    city: "Berlin"
+    country: "Germany"
+    lat: 52.517
+    lon: 13.394
+    url: "https://www.sowi.hu-berlin.de/de/lehrbereiche/empisoz/a-z/giesecke"
+    photo: images/friends/johannes-giesecke.jpg
+
+  - id: corinna-kleinert
+    name: "Corinna Kleinert"
+    groups: [2]
+    institution: "Leibniz-Institut für Bildungsverläufe (LIfBi)"
+    city: "Bamberg"
+    country: "Germany"
+    lat: 49.899
+    lon: 10.903
+    url: "https://www.uni-bamberg.de/sozlangbifo/team/prof-dr-corinna-kleinert/"
+    photo: images/friends/corinna-kleinert.png
+
+  - id: kathrin-leuze
+    name: "Kathrin Leuze"
+    groups: [2]
+    institution: "Friedrich-Schiller-Universität Jena"
+    city: "Jena"
+    country: "Germany"
+    lat: 50.928
+    lon: 11.588
+    url: "https://www.soziologie.uni-jena.de/arbeitsbereiche/methoden+der+empirischen+sozialforschung+und+sozialstrukturanalyse/personen/prof_+dr_+kathrin+leuze"
+    photo: images/friends/kathrin-leuze.jpg
+
+  - id: reinhard-pollak
+    name: "Reinhard Pollak"
+    groups: [2]
+    institution: "GESIS – Leibniz-Institut für Sozialwissenschaften"
+    city: "Mannheim"
+    country: "Germany"
+    lat: 49.487
+    lon: 8.466
+    url: "https://www.gesis.org/institut/mitarbeiterverzeichnis/person/reinhard.pollak"
+    photo: images/friends/reinhard-pollak.png
+
+  - id: tim-sawert
+    name: "Tim Sawert"
+    groups: [2]
+    institution: "Johannes Gutenberg-Universität Mainz"
+    city: "Mainz"
+    country: "Germany"
+    lat: 49.992
+    lon: 8.241
+    url: "https://sozialstruktur.soziologie.uni-mainz.de/dr-tim-sawert/"
+    photo: images/friends/tim-sawert.jpg
+
+  - id: wiebke-schulz
+    name: "Wiebke Schulz"
+    groups: [2]
+    institution: "Universität Bremen"
+    city: "Bremen"
+    country: "Germany"
+    lat: 53.105
+    lon: 8.854
+    url: "https://www.socium.uni-bremen.de/ueber-das-socium/mitglieder/wiebke-schulz/"
+    photo: images/friends/wiebke-schulz.png
+
+  # --- Vorstand FIBuS --------------------------------------------------------
+  - id: paula-protsch
+    name: "Paula Protsch"
+    groups: [3]
+    institution: "Universität zu Köln"
+    unit: "Department of Sociology and Social Psychology"
+    city: "Cologne"
+    country: "Germany"
+    lat: 50.925
+    lon: 6.928
+    url: "https://wiso.uni-koeln.de/de/forschung/professorinnen/professorinnen-a-bis-z/jun-prof-dr-paula-protsch"
+
+  - id: bernhard-christoph
+    name: "Bernhard Christoph"
+    groups: [3]
+    institution: "Institut für Arbeitsmarkt- und Berufsforschung (IAB)"
+    city: "Nuremberg"
+    country: "Germany"
+    lat: 49.447
+    lon: 11.079
+    url: "https://iab.de/mitarbeiter/christoph-bernhard/"
+    photo: images/friends/bernhard-christoph.webp
+
+  - id: daniela-rohrbach-schmidt
+    name: "Daniela Rohrbach-Schmidt"
+    groups: [3]
+    institution: "Bundesinstitut für Berufsbildung (BIBB)"
+    city: "Bonn"
+    country: "Germany"
+    lat: 50.729
+    lon: 7.090
+    url: "https://www.bibb.de/de/26480_daniela_rohrbach_schmidt.php"
+    photo: images/friends/daniela-rohrbach-schmidt.jpg
 
 # Zusätzliche Verbindungen, die sich NICHT aus gemeinsamen Papern ergeben.
 relations:
@@ -364,8 +499,14 @@ relations:
     to: fabio-sartori
     label: "Kolleg:in am KIT-Institut"
   - from: andreas-haupt
-    to: anja-reinke
-    label: "Kolleg:in am KIT-Institut"
-  - from: andreas-haupt
     to: michael-maes
     label: "Kolleg:in am KIT-Institut"
+  - from: andreas-haupt
+    to: paula-protsch
+    label: "Vorstand FIBuS"
+  - from: andreas-haupt
+    to: bernhard-christoph
+    label: "Vorstand FIBuS"
+  - from: andreas-haupt
+    to: daniela-rohrbach-schmidt
+    label: "Vorstand FIBuS"

@@ -1,10 +1,10 @@
 // "Friends along the way" network map (friends.qmd).
 //
 // Data: friends.yml (people, locations, extra relations) and publications.yml
-// (co-authorships, read automatically). Flat map centred on Germany. Countries
-// with COLLAPSE_MIN or more people collapse into one node; zooming into a
-// country on the map opens it again. The slider blends each node towards
-// rings of social distance around Karlsruhe.
+// (co-authorships, read automatically). Flat map that opens on a detailed view
+// of Germany. Zooming out collapses a country (COLLAPSE_MIN or more people) into
+// one node once it gets small on screen; zooming in opens it again. Checkboxes
+// show or hide groups (defined in friends.yml); the slider zooms.
 //
 // Requires d3 v7, topojson-client and js-yaml (loaded in friends.qmd).
 
@@ -12,12 +12,13 @@
   const root = document.getElementById("friends-network");
   if (!root) return;
 
-  const R = 420;                        // radius of the social-distance rings
-  const PX_PER_RAD = 1000;              // map scale
+  const R = 700;                        // radius of the social-distance rings
+  const PX_PER_RAD = 6500;              // map scale: Germany fills most of the view at zoom 1
   const SOFT = 0.85;                    // soft limit (rad) keeping far places on the canvas
   const CENTER = [10.4, 51.1];          // map centre: Germany
   const COLLAPSE_MIN = 3;               // countries with this many people or more collapse
-  const EXPAND_ZOOM = 2.2;              // zoom level from which a country opens (if in view)
+  const EXPAND_PX = 260;                // a country opens once its spread on screen is this wide
+  const EXPAND_ZOOM = 3;                // ... or once zoomed this far in (tightly bunched countries)
   const VIEW = 480;                     // half size of the visible area in viewBox units
   const RING = { 1: 0.12, 2: 0.30, 3: 0.52, 4: 0.78 };
   const RING_LABEL = {
@@ -47,7 +48,7 @@
       fetch("friends.yml").then((r) => r.text()).then(jsyaml.load),
       fetch("publications.yml").then((r) => r.text()).then(jsyaml.load),
       fetch("images/friends/person-symbol.svg").then((r) => r.text()),
-      fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json")
+      fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json")
         .then((r) => r.json())
         .catch(() => null),
     ]);
@@ -76,6 +77,7 @@
   people.forEach((p) => {
     p.pubs = [];
     p.relations = [];
+    p.groups = (p.groups || []).map(Number);
     byId.set(p.id, p);
     [p.name, ...(p.aliases || [])].forEach((n) => byName.set(nameKey(n), p));
   });
@@ -122,6 +124,12 @@
     (e) => nodes.includes(e.source) && nodes.includes(e.target)
   );
 
+  // Groups are not mutually exclusive. A person is shown if one of their group
+  // codes is active; people without any code are always shown.
+  const activeGroups = new Set((cfg.groups || []).map((g) => +g.code));
+  const shown = (p) =>
+    p.isMe || !p.groups.length || p.groups.some((c) => activeGroups.has(c));
+
   const defaultDistance = (p) => {
     const c = String(p.country || "").toLowerCase();
     if (/karlsruhe/i.test(p.city || "")) return 1;
@@ -159,7 +167,7 @@
   // get evenly spread angles so they do not stack on one point.
   const ka = me.geo;
   const near = nodes.filter(
-    (p) => !p.isMe && Math.hypot(p.geo[0] - ka[0], p.geo[1] - ka[1]) < 4
+    (p) => !p.isMe && Math.hypot(p.geo[0] - ka[0], p.geo[1] - ka[1]) < 0.004 * PX_PER_RAD
   );
   near.forEach((p, i) => (p.angle = -Math.PI / 2 + ((i + 0.5) * 2 * Math.PI) / near.length));
   nodes.forEach((p) => {
@@ -171,6 +179,7 @@
   const groups = new Map();
   d3.group(nodes.filter((p) => !p.isMe), (p) => p.ck).forEach((members, ck) => {
     if (members.length < COLLAPSE_MIN) return;
+    const xs = members.map((m) => m.geo[0]), ys = members.map((m) => m.geo[1]);
     groups.set(ck, {
       key: "group:" + ck,
       isGroup: true,
@@ -179,6 +188,7 @@
       members,
       size: 14 + 3 * Math.sqrt(members.length),
       distance: Math.min(...members.map((m) => m.distance)),
+      extent: Math.hypot(d3.max(xs) - d3.min(xs), d3.max(ys) - d3.min(ys)),
     });
   });
 
@@ -203,15 +213,32 @@
   // ------------------------------------------------------------------- DOM
   root.innerHTML = "";
   const controls = d3.select(root).append("div").attr("class", "friends-controls");
-  controls.append("span").text("Map");
+  const K_MIN = 0.08, K_MAX = 8;
+  const sliderToK = (v) => K_MIN * Math.pow(K_MAX / K_MIN, v / 100);
+  const kToSlider = (k) => (100 * Math.log(k / K_MIN)) / Math.log(K_MAX / K_MIN);
+  controls.append("span").text("Zoom");
   const slider = controls
     .append("input")
     .attr("type", "range")
     .attr("min", 0)
     .attr("max", 100)
-    .attr("value", 0)
-    .attr("aria-label", "Blend between map position and social distance");
-  controls.append("span").text("Social distance");
+    .attr("value", Math.round(kToSlider(1)))
+    .attr("aria-label", "Zoom");
+
+  const filters = d3.select(root).append("div").attr("class", "friends-filters");
+  (cfg.groups || []).forEach((g) => {
+    const label = filters.append("label").attr("class", "friends-filter");
+    label
+      .append("input")
+      .attr("type", "checkbox")
+      .attr("checked", true)
+      .on("change", function () {
+        if (this.checked) activeGroups.add(+g.code);
+        else activeGroups.delete(+g.code);
+        applyFilter();
+      });
+    label.append("span").text(g.label);
+  });
 
   const svg = d3
     .select(root)
@@ -320,15 +347,20 @@
   let unitKey = "";
   let links = [];
 
-  const inView = (x, y) => {
+  const inView = (x, y, r = 0) => {
     const sx = view.k * x + view.x, sy = view.k * y + view.y;
-    return Math.abs(sx) <= VIEW && Math.abs(sy) <= VIEW;
+    const m = VIEW + view.k * r;
+    return Math.abs(sx) <= m && Math.abs(sy) <= m;
   };
 
+  // A country opens when it is wide enough on screen (or zoomed in far enough)
+  // and at least part of it is in view; otherwise it collapses into one node.
   const computeExpanded = () => {
     const s = new Set();
-    if (view.k >= EXPAND_ZOOM)
-      groups.forEach((g, ck) => { if (inView(g.tx, g.ty)) s.add(ck); });
+    groups.forEach((g, ck) => {
+      const wide = g.extent * view.k >= EXPAND_PX || view.k >= EXPAND_ZOOM;
+      if (wide && inView(g.tx, g.ty, g.extent / 2)) s.add(ck);
+    });
     return s;
   };
 
@@ -341,16 +373,19 @@
   const currentUnits = () => {
     const units = [me];
     nodes.forEach((p) => {
-      if (p.isMe) return;
+      if (p.isMe || !shown(p)) return;
       if (!groups.has(p.ck) || expanded.has(p.ck)) units.push(p);
     });
-    groups.forEach((g, ck) => { if (!expanded.has(ck)) units.push(g); });
+    groups.forEach((g, ck) => {
+      if (!expanded.has(ck) && g.members.some(shown)) units.push(g);
+    });
     return units;
   };
 
   const currentLinks = () => {
     const agg = new Map();
     edgeList.forEach((e) => {
+      if (!shown(e.source) || !shown(e.target)) return;
       const a = unitOf(e.source), b = unitOf(e.target);
       if (a === b) return;
       const k = [a.key, b.key].sort().join("|");
@@ -369,7 +404,7 @@
     .forceSimulation([])
     .force("x", d3.forceX((u) => u.tx).strength(0.35))
     .force("y", d3.forceY((u) => u.ty).strength(0.35))
-    .force("collide", d3.forceCollide((u) => u.size + 6).strength(0.9))
+    .force("collide", d3.forceCollide((u) => u.size + 14).strength(1))
     .alphaDecay(0.04)
     .on("tick", () => {
       nodeLayer.selectAll("g.node").attr("transform", (u) => `translate(${u.x},${u.y})`);
@@ -402,7 +437,7 @@
   };
 
   const zoomToGroup = (g) => {
-    const k = 3;
+    const k = Math.min(8, Math.max(1, (1.4 * EXPAND_PX) / Math.max(g.extent, 1)));
     svg.transition().duration(700).call(
       zoom.transform,
       d3.zoomIdentity.translate(-k * g.x, -k * g.y).scale(k)
@@ -492,7 +527,7 @@
     nodeSel.select(".node-count")
       .attr("display", (u) => (u.isGroup ? null : "none"))
       .attr("dy", "0.35em")
-      .text((u) => (u.isGroup ? u.members.length : ""));
+      .text((u) => (u.isGroup ? u.members.filter(shown).length : ""));
     nodeSel.select(".node-label")
       .attr("y", (u) => u.size + 13)
       .attr("display", (u) => (u.isMe ? "none" : null))
@@ -511,11 +546,12 @@
 
   // --------------------------------------------------------------- zoom
   const zoom = d3.zoom()
-    .scaleExtent([0.8, 8])
+    .scaleExtent([0.08, 8])
     .filter((event) => event.type !== "wheel" || event.ctrlKey || event.metaKey)
     .on("zoom", (event) => {
       view = event.transform;
       zoomLayer.attr("transform", view);
+      slider.property("value", kToSlider(view.k));
       zoomLayer.style("--k", view.k);
       render();
     });
@@ -536,7 +572,12 @@
     render();
     sim.alpha(0.6).restart();
   };
-  slider.on("input", function () { applyBlend(this.value / 100); });
+  const applyFilter = () => {
+    unitKey = "";
+    render();
+    sim.alpha(0.6).restart();
+  };
+  slider.on("input", function () { svg.call(zoom.scaleTo, sliderToK(+this.value)); });
 
   applyBlend(0);
 

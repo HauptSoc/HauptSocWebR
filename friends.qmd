@@ -1,6 +1,6 @@
 ---
 title: "Friends along the way"
-subtitle: "The people I have written, thought, and argued with, arranged around Karlsruhe."
+subtitle: "The people I have written, thought, and argued with"
 aliases:
   - team.html
 page-layout: article
@@ -17,11 +17,11 @@ from publications.yml automatically. Drawing: js/friends-network.js.
 -->
 
 Every symbol is a person; lines are joint publications (dotted lines: other
-connections). The map is centred on Germany and only gives a rough sense of
-place. Countries with three or more people collapse into one node when zoomed
-out; zooming into a country opens it. The slider moves people from the map
-towards rings of social distance around Karlsruhe. Hover for details, click
-to pin, Ctrl + scroll to zoom.
+connections). The map opens on a detailed view of Germany. Zoom out to see
+other countries; a country with three or more people collapses into one node
+when it becomes small on screen, and zooming into it opens it again. Positions
+are approximate. The checkboxes show or hide groups of people (groups overlap).
+The zoom slider and Ctrl + scroll both zoom. Hover for details, click to pin.
 
 ::: {.column-page}
 <div id="friends-network"><p>Loading the network …</p></div>
