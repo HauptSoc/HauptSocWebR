@@ -242,6 +242,56 @@ people:
     url: "https://soz.ovgu.de/Schneickert.html"
     photo: images/friends/christian-schneickert.jpg
 
+  - id: ruben-bach
+    name: "Ruben Bach"
+    groups: [4]
+    institution: "Universität Mannheim"
+    city: "Mannheim"
+    country: "Germany"
+    lat: 49.487
+    lon: 8.466
+    url: "https://scholar.google.com/citations?hl=de&user=KczTzXEAAAAJ&view_op=list_works&sortby=pubdate"
+
+  - id: natascha-nisic
+    name: "Natascha Nisic"
+    institution: "Johannes Gutenberg-Universität Mainz"
+    unit: "Quantitative Methoden"
+    city: "Mainz"
+    country: "Germany"
+    lat: 49.992
+    lon: 8.241
+    url: "https://quantitative-methoden.soziologie.uni-mainz.de/prof-dr-natascha-nisic/"
+
+  - id: florian-hertel
+    name: "Florian Hertel"
+    institution: "Universität Flensburg"
+    city: "Flensburg"
+    country: "Germany"
+    lat: 54.783
+    lon: 9.433
+    url: "https://www.uni-flensburg.de/sams/wer-wir-sind/florian-hertel"
+
+  - id: gundula-zoch
+    name: "Gundula Zoch"
+    groups: [4]
+    institution: "Carl von Ossietzky Universität Oldenburg"
+    city: "Oldenburg"
+    country: "Germany"
+    lat: 53.143
+    lon: 8.214
+    url: "https://uol.de/gundula-zoch"
+
+  - id: kim-weeden
+    name: "Kim Weeden"
+    groups: [4]
+    institution: "Cornell University"
+    unit: "Department of Sociology"
+    city: "Ithaca, NY"
+    country: "USA"
+    lat: 42.444
+    lon: -76.502
+    url: "https://sociology.cornell.edu/kim-weeden"
+
   # --- Europa & Nachbarschaft -------------------------------------------------
   - id: nicolai-borgen
     name: "Nicolai T. Borgen"
@@ -510,3 +560,18 @@ relations:
   - from: andreas-haupt
     to: daniela-rohrbach-schmidt
     label: "Vorstand FIBuS"
+  - from: andreas-haupt
+    to: ruben-bach
+    label: "Forschungsprojekt: Estimating cognitive labor with digital trace data"
+  - from: andreas-haupt
+    to: natascha-nisic
+    label: "Ehemalige Kollegin"
+  - from: andreas-haupt
+    to: florian-hertel
+    label: "Ehemaliger Kollege"
+  - from: andreas-haupt
+    to: gundula-zoch
+    label: "Forschungsprojekte"
+  - from: andreas-haupt
+    to: kim-weeden
+    label: "Forschungsprojekte"
