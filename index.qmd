@@ -12,14 +12,120 @@ about:
     - icon: github
       text: GitHub
       href: https://github.com/HauptSoc
-    - text: CV
-      href: files/cvhaupt.pdf
 ---
 
 <!-- Aus content/authors/admin/_index.md übernommen -->
 
 I'm a professor for sociology at the Karlsruhe Institute of Technology. My research concerns reasons and consequences of economic inequality in modern societies. I published work about the relations of occupations to wage inequality, income richness, changes for low-income households, poverty, and the gender wage gap. More recent work concerns how to apply distributional methods properly.
 
-## Under construction
+```{=html}
+<!-- Experimental: the "don't push" buzzer -->
+<div id="buzzer-arena">
+  <p id="buzzer-warning" aria-live="polite"></p>
+  <button id="buzzer" type="button" aria-label="Red buzzer"></button>
+</div>
 
-This website is currently under construction. 
+<style>
+  #buzzer-arena {
+    position: relative;
+    height: 220px;
+    margin: 2rem 0;
+    overflow: hidden;
+  }
+  #buzzer-warning {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-weight: 700;
+    color: #c0392b;
+    min-height: 1.5em;
+    margin: 0;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  #buzzer-warning.visible { opacity: 1; }
+  #buzzer {
+    position: absolute;
+    left: calc(50% - 40px);
+    top: 80px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 6px solid #7f8c8d;
+    background: radial-gradient(circle at 35% 30%, #ff6b6b, #c0392b 60%, #8e1b10);
+    box-shadow: 0 6px 0 #5a0f08, 0 8px 14px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    transition: left 0.25s ease, top 0.25s ease, transform 0.08s ease, box-shadow 0.08s ease;
+  }
+  #buzzer:active {
+    transform: translateY(5px);
+    box-shadow: 0 1px 0 #5a0f08, 0 3px 6px rgba(0, 0, 0, 0.35);
+  }
+</style>
+
+<script>
+  (function () {
+    const destinations = [
+      "https://en.wikipedia.org/wiki/List_of_deepest_caves",
+      "https://onlineentomology.ifas.ufl.edu/about/articles/entomology/3-tiny-killers-deadly-insects-you-need-to-know-about/",
+      "https://en.wikipedia.org/wiki/Byford_Dolphin",
+      "https://www.vsauce.com/about/index.html#/play/Vsauce/rYXdsOEWBj0",
+      "https://www.vsauce.com/about/index.html#/play/Vsauce2/MHX_oEBduCo",
+      "https://www.youtube.com/watch?v=UwlV-mflc7o"
+    ];
+    const maxDodges = 3;
+
+    const arena = document.getElementById("buzzer-arena");
+    const button = document.getElementById("buzzer");
+    const warning = document.getElementById("buzzer-warning");
+    if (!arena || !button || !warning) return;
+
+    let dodges = 0;
+    let lastDodge = 0;
+
+    function dodge() {
+      // Avoid counting one interaction twice (e.g. pointerenter + click on touch)
+      const now = Date.now();
+      if (now - lastDodge < 400) return;
+      lastDodge = now;
+      dodges += 1;
+
+      const size = button.offsetWidth;
+      const topOffset = 40; // keep clear of the warning text
+      const maxX = arena.clientWidth - size;
+      const maxY = arena.clientHeight - size - topOffset;
+      const curX = button.offsetLeft;
+      let x, y;
+      // Make sure it jumps noticeably far away
+      do {
+        x = Math.random() * maxX;
+        y = topOffset + Math.random() * maxY;
+      } while (Math.abs(x - curX) < size * 1.5 && maxX > size * 3);
+
+      button.style.left = x + "px";
+      button.style.top = y + "px";
+
+      warning.textContent = "Don't push this button!";
+      warning.classList.add("visible");
+    }
+
+    button.addEventListener("pointerenter", function () {
+      if (dodges < maxDodges) dodge();
+    });
+
+    button.addEventListener("click", function (event) {
+      if (dodges < maxDodges) {
+        event.preventDefault();
+        dodge();
+        return;
+      }
+      warning.textContent = "You were warned...";
+      const target = destinations[Math.floor(Math.random() * destinations.length)];
+      setTimeout(function () { window.location.assign(target); }, 400);
+    });
+  })();
+</script>
+```
+

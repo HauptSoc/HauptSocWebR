@@ -13,8 +13,9 @@
   if (!root) return;
 
   const R = 420;                        // radius of the social-distance rings
-  const PX_PER_RAD = 1000;              // map scale
-  const SOFT = 0.85;                    // soft limit (rad) keeping far places on the canvas
+  const PX_PER_RAD = 3000;              // map scale: Germany fills ~half the viewBox
+  const SOFT = 0.15;                    // soft radial limit (rad): Germany stays nearly
+                                        // linear, far-away places are pulled to the rim
   const CENTER = [10.4, 51.1];          // map centre: Germany
   const COLLAPSE_MIN = 3;               // countries with this many people or more collapse
   const EXPAND_ZOOM = 2.2;              // zoom level from which a country opens (if in view)
@@ -131,12 +132,15 @@
   };
 
   // ------------------------------------------------------------- geometry
-  // Flat plate-carrée map centred on Germany. Positions are softly limited
-  // with tanh so that far-away places stay on the canvas. Map distances are
-  // not to scale; the map only conveys a rough sense of place.
+  // Flat plate-carrée map centred on Germany, distances not to scale. The
+  // soft radial limit keeps directions (roughly) intact while pulling
+  // far-away places towards the rim of the canvas.
   const softRaw = (lambda, phi) => {
     const [x, y] = d3.geoEquirectangularRaw(lambda, phi);
-    return [SOFT * Math.tanh(x / SOFT), SOFT * Math.tanh(y / SOFT)];
+    const r = Math.hypot(x, y);
+    if (r < 1e-9) return [0, 0];
+    const k = (SOFT * Math.tanh(r / SOFT)) / r;
+    return [x * k, y * k];
   };
   const projection = d3
     .geoProjection(softRaw)
