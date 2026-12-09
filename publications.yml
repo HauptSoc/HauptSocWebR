@@ -7,6 +7,12 @@
 #   cover                         image in images/pubs/covers/ (per journal, reusable)
 #   figure                        image in images/pubs/figures/ (one per paper, optional)
 
+- title: "Zwischen Vergemeinschaftung und Entfremdung"
+  authors: "Ann-Christin Bächmann, Johannes Giesecke, Andreas Haupt, Corinna Kleinert, Kathrin Leuze, Reinhard Pollak, Tim Sawert, Wiebke Schulz"
+  year: 2026
+  venue: "Soziologie"
+  cover: images/pubs/covers/soziologie.jpeg
+
 - title: "A New Framework for Estimation of Unconditional Quantile Treatment Effects: The Residualized Quantile Regression (RQR) Model"
   authors: "Nicolai T. Borgen, Andreas Haupt, Øyvind N. Wiborg"
   year: 2026

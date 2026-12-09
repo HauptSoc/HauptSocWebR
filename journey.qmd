@@ -8,9 +8,11 @@ VORLAGE – so bearbeitest du die Seite:
 
 * Jedes Kapitel ist ein Block ::: {.journey-chapter} … :::. Reihenfolge = neueste
   zuerst. Kapitel kopieren, um weitere hinzuzufügen.
-* Bilder: Den Platzhalter [Image: …]{.journey-placeholder} ersetzen durch
-    ![Bildunterschrift](images/journey/dateiname.jpg)
-  Bilder bitte in images/journey/ ablegen (Querformat, ca. 1200 px breit).
+* Bilder: Jedes Kapitel hat ein Rondell (Karussell) im Block
+  ::: {.journey-image}. Bilder bitte in images/journey/ ablegen
+  (Querformat, ca. 1200 px breit). Neues Bild: einen weiteren
+  <div class="carousel-item"> mit <img> im passenden Rondell ergänzen.
+  Nur das erste Element erhält class "active".
 * Text: Die Absätze unter "Entwurf" sind kurze, aus dem CV abgeleitete
   Vorschläge – frei ersetzen, beliebig lang, normales Markdown.
 * Meilensteine: Liste in ::: {.journey-milestones}. Kategorien über die Klasse
@@ -25,16 +27,41 @@ VORLAGE – so bearbeitest du die Seite:
 ::: {.journey-chapter}
 [2023 – today]{.journey-when}
 
-### Professorship at KIT
+### Professorship and research at KIT
 
 ::: {.journey-body}
 ::: {.journey-image}
-[Image: KIT / Computational Social Science]{.journey-placeholder}
+```{=html}
+<div id="rondell-kit" class="carousel slide journey-rondell">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="images/journey/promotion_ana1.jpeg" class="d-block w-100" alt="Four men in suits and a woman in a graduation gown">
+    </div>
+    <div class="carousel-item">
+      <img src="images/journey/promotion_ana2.jpeg" class="d-block w-100" loading="lazy" alt="Group in front of a bronze sculpture">
+    </div>
+    <div class="carousel-item">
+      <img src="images/journey/science1.jpg" class="d-block w-100" loading="lazy" alt="Blackboard with hand-drawn diagrams">
+    </div>
+    <div class="carousel-item">
+      <img src="images/journey/science2.jpg" class="d-block w-100" loading="lazy" alt="Whiteboard with hand-drawn sketches">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#rondell-kit" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#rondell-kit" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+```
 :::
 
 ::: {.journey-text}
 <!-- Entwurf -->
-In 2023 I took on a permanent position as Akademischer Oberrat at KIT's sociology department. Since 2025 I have been an adjunct professor of sociology in the department of Computational Social Science.
+Since 2024 I have been an adjunct professor of sociology in the department of Computational Social Science.
 :::
 :::
 
@@ -52,12 +79,31 @@ In 2023 I took on a permanent position as Akademischer Oberrat at KIT's sociolog
 
 ::: {.journey-body}
 ::: {.journey-image}
-[Image: Chemnitz / Karlsruhe]{.journey-placeholder}
+```{=html}
+<div id="rondell-habilitation" class="carousel slide journey-rondell">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="images/journey/ismk2.jpg" class="d-block w-100" alt="Outdoor seating area under a willow tree">
+    </div>
+    <div class="carousel-item">
+      <img src="images/journey/ismk3.jpg.jpeg" class="d-block w-100" loading="lazy" alt="Wooden table on a balcony">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#rondell-habilitation" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#rondell-habilitation" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+```
 :::
 
 ::: {.journey-text}
 <!-- Entwurf -->
-Two interim professorships gave me my first experience of running a chair: in Chemnitz in 2018 and back in Karlsruhe in 2019/20. In 2021 I completed my habilitation on the regulation of work, social structures, and inequality.
+Two interim professorships gave me my first experience of running a chair: in Chemnitz in 2018 and back in Karlsruhe in 2019/20. In 2021 I completed my habilitation on "The regulation of work, social structures, and inequality".
 :::
 :::
 
@@ -76,7 +122,29 @@ Two interim professorships gave me my first experience of running a chair: in Ch
 
 ::: {.journey-body}
 ::: {.journey-image}
-[Image: Research group "Economic Inequality and Labor Markets"]{.journey-placeholder}
+```{=html}
+<div id="rondell-gruppe" class="carousel slide journey-rondell">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="images/journey/nachwuchsgruppe1.JPG" class="d-block w-100" alt="Research group members gathered in a room">
+    </div>
+    <div class="carousel-item">
+      <img src="images/journey/nachwuchsgruppe2.JPG" class="d-block w-100" loading="lazy" alt="Research group members in an office">
+    </div>
+    <div class="carousel-item">
+      <img src="images/journey/akademie1.jpg" class="d-block w-100" alt="Group of students on a lawn at the Deutsche SchülerAkademie">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#rondell-gruppe" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#rondell-gruppe" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+```
 :::
 
 ::: {.journey-text}
@@ -95,26 +163,103 @@ After my PhD I led the junior research group *Economic Inequality and Labor Mark
 
 <!-- ===================================================================== -->
 ::: {.journey-chapter}
-[2014 – 2015]{.journey-when}
+[2014]{.journey-when}
 
-### PhD and a stay at Cornell
+### Research Visit at Cornell University
 
 ::: {.journey-body}
 ::: {.journey-image}
-[Image: Cornell University, Ithaca]{.journey-placeholder}
+```{=html}
+<div id="rondell-cornell" class="carousel slide journey-rondell">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="images/journey/cornell1.JPG" class="d-block w-100" alt="Cornell University historical marker">
+    </div>
+    <div class="carousel-item">
+      <img src="images/journey/cornell2.JPG" class="d-block w-100" loading="lazy" alt="Portrait of a man in a red shirt">
+    </div>
+    <div class="carousel-item">
+      <img src="images/journey/cornell3.JPG" class="d-block w-100" loading="lazy" alt="Two men outdoors by the water">
+    </div>
+    <div class="carousel-item">
+      <img src="images/journey/cornell4.JPG" class="d-block w-100" loading="lazy" alt="Lounge with a sofa and a painting">
+    </div>
+    <div class="carousel-item">
+      <img src="images/journey/cornell6.jpg" class="d-block w-100" loading="lazy" alt="Man lying on a lawn in front of a campus building">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#rondell-cornell" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#rondell-cornell" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+```
 :::
 
 ::: {.journey-text}
 <!-- Entwurf -->
-I completed my PhD in 2014 with a dissertation on wage inequality through social closure. The same year, a KHYS scholarship took me to the Center for the Study of Inequality at Cornell University as a visiting scholar. In 2015 the dissertation received two awards.
+A KHYS scholarship took me to the Center for the Study of Inequality at Cornell University as a visiting scholar in 2014.
+:::
+:::
+
+::: {.journey-milestones}
+- [Award]{.ms-tag .award} **2014** KHYS scholarship for a research stay at Cornell University
+- [Position]{.ms-tag .position} **2014** Visiting Scholar, Center for the Study of Inequality, Cornell University
+:::
+:::
+
+<!-- ===================================================================== -->
+::: {.journey-chapter}
+[2014 – 2015]{.journey-when}
+
+### Completing my PhD
+
+::: {.journey-body}
+::: {.journey-image}
+```{=html}
+<div id="rondell-promotion" class="carousel slide journey-rondell">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="images/journey/promotion1.JPG" class="d-block w-100" alt="Man in a graduation cap">
+    </div>
+    <div class="carousel-item">
+      <img src="images/journey/promotion2.JPG" class="d-block w-100" loading="lazy" alt="Three people posing together">
+    </div>
+    <div class="carousel-item">
+      <img src="images/journey/promotion3.jpg" class="d-block w-100" loading="lazy" alt="Wooden figures on a desk">
+    </div>
+    <div class="carousel-item">
+      <img src="images/journey/suedwestmetall1.jpg" class="d-block w-100" loading="lazy" alt="Two men in suits at an award ceremony">
+    </div>
+    <div class="carousel-item">
+      <img src="images/journey/suedwestmetall2.jpg" class="d-block w-100" loading="lazy" alt="Group photo in front of a Südwestmetall logo">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#rondell-promotion" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#rondell-promotion" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+```
+:::
+
+::: {.journey-text}
+<!-- Entwurf -->
+I completed my PhD in 2014 with a dissertation on wage inequality through social closure. In 2015 the dissertation received two awards: the Hermann Billing Award for outstanding theses at KIT and the Südwestmetall Award for work relevant to the industrial world of work.
 :::
 :::
 
 ::: {.journey-milestones}
 - [Award]{.ms-tag .award} **2015** Hermann Billing Award for outstanding theses at KIT
 - [Award]{.ms-tag .award} **2015** Südwestmetall Award for work relevant to the industrial world of work
-- [Position]{.ms-tag .position} **2014** Visiting Scholar, Center for the Study of Inequality, Cornell University
-- [Award]{.ms-tag .award} **2014** KHYS scholarship for a research stay at Cornell University
 - [Position]{.ms-tag .position} **2014–23** Akademischer Rat, Department of Sociology, KIT
 - [Degree]{.ms-tag .degree} **2014** Dr. phil. in Sociology, KIT, *summa cum laude*. Dissertation: *Lohnungleichheit durch soziale Schließung* (advisors: Gerd Nollmann, Martin Abraham)
 :::
@@ -124,23 +269,86 @@ I completed my PhD in 2014 with a dissertation on wage inequality through social
 ::: {.journey-chapter}
 [2008 – 2014]{.journey-when}
 
-### Arriving in Karlsruhe
+### Starting my Research in Karlsruhe
 
 ::: {.journey-body}
 ::: {.journey-image}
-[Image: Karlsruhe]{.journey-placeholder}
+```{=html}
+<div id="rondell-karlsruhe" class="carousel slide journey-rondell">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="images/journey/officestart1.jpg" class="d-block w-100" alt="Office with desk and window">
+    </div>
+    <div class="carousel-item">
+      <img src="images/journey/officestart2.JPG" class="d-block w-100" loading="lazy" alt="Man at a desk photographed from above">
+    </div>
+    <div class="carousel-item">
+      <img src="images/journey/officestart3.JPG" class="d-block w-100" loading="lazy" alt="Karlsruhe Palace">
+    </div>
+    <div class="carousel-item">
+      <img src="images/journey/officestart4.jpg" class="d-block w-100" loading="lazy" alt="Portrait of a man with glasses">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#rondell-karlsruhe" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#rondell-karlsruhe" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+```
 :::
 
 ::: {.journey-text}
 <!-- Entwurf -->
-In 2008 I moved to Karlsruhe to work as a research associate in KIT's sociology department, where I began my doctoral research. In 2013 our team received KIT's award for excellent teaching.
+In 2008 I moved to Karlsruhe to work as a research associate in KIT's sociology department.
 :::
 :::
 
 ::: {.journey-milestones}
-- [Award]{.ms-tag .award} **2013** Teaching Excellence Award of the Faculty of Humanities and Social Sciences, KIT (with Paul Eisewicht, Alexa Kunz, Tilo Grenz)
-- [Award]{.ms-tag .award} **2009** DFG funding to attend the Essex Summer School in Social Science Data Analysis
+- [Training]{.ms-tag} **2009** DFG funding to attend the Essex Summer School in Social Science Data Analysis
 - [Position]{.ms-tag .position} **2008–14** Research Associate, Department of Sociology, KIT
+:::
+:::
+
+<!-- ===================================================================== -->
+::: {.journey-chapter}
+[2006]{.journey-when}
+
+### Research Visit in Debrecen
+
+::: {.journey-body}
+::: {.journey-image}
+```{=html}
+<div id="rondell-debrecen" class="carousel slide journey-rondell">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="images/journey/debrecen1.JPG" class="d-block w-100" alt="Man holding papers in an office">
+    </div>
+    <div class="carousel-item">
+      <img src="images/journey/debrecen2.JPG" class="d-block w-100" loading="lazy" alt="Woman in an office full of files">
+    </div>
+    <div class="carousel-item">
+      <img src="images/journey/debrecen3.JPG" class="d-block w-100" loading="lazy" alt="Man at a desk in an office">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#rondell-debrecen" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#rondell-debrecen" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+```
+:::
+
+::: {.journey-text}
+[Text to follow]
+:::
 :::
 :::
 
@@ -152,12 +360,45 @@ In 2008 I moved to Karlsruhe to work as a research associate in KIT's sociology 
 
 ::: {.journey-body}
 ::: {.journey-image}
-[Image: Jena / Friedrich Schiller University]{.journey-placeholder}
+```{=html}
+<div id="rondell-jena" class="carousel slide journey-rondell">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="images/journey/student1.JPG" class="d-block w-100" alt="Two men at a table in a pub">
+    </div>
+    <div class="carousel-item">
+      <img src="images/journey/student2.JPG" class="d-block w-100" loading="lazy" alt="Speaker at a debate event">
+    </div>
+    <div class="carousel-item">
+      <img src="images/journey/student3.JPG" class="d-block w-100" loading="lazy" alt="Seminar room with a student">
+    </div>
+    <div class="carousel-item">
+      <img src="images/journey/ebert1.JPG" class="d-block w-100" loading="lazy" alt="Participant at a table during a workshop">
+    </div>
+    <div class="carousel-item">
+      <img src="images/journey/ebert2.JPG" class="d-block w-100" loading="lazy" alt="Workshop wall with coloured cards">
+    </div>
+    <div class="carousel-item">
+      <img src="images/journey/ebert3.JPG" class="d-block w-100" loading="lazy" alt="Two young men at a table with drinks">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#rondell-jena" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#rondell-jena" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+```
 :::
 
 ::: {.journey-text}
 <!-- Entwurf -->
 I studied sociology, philosophy, and German studies at Friedrich Schiller University Jena, with a scholarship from the Friedrich Ebert Foundation.
+
+[Text on my founding of the Friedrich-Ebert-Foundation group to be added]
 :::
 :::
 
@@ -175,7 +416,23 @@ I studied sociology, philosophy, and German studies at Friedrich Schiller Univer
 
 ::: {.journey-body}
 ::: {.journey-image}
-[Image: Schmalkalden, Thuringia]{.journey-placeholder}
+```{=html}
+<div id="rondell-schmalkalden" class="carousel slide journey-rondell journey-rondell--single">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="images/journey/schmalkalden1.JPG" class="d-block w-100" alt="Photo from Schmalkalden">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#rondell-schmalkalden" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#rondell-schmalkalden" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+```
 :::
 
 ::: {.journey-text}
