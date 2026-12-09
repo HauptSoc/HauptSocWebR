@@ -111,6 +111,32 @@ I'm a professor for sociology at the Karlsruhe Institute of Technology. My resea
       warning.classList.add("visible");
     }
 
+    // Game-show style "wrong answer" buzz, synthesised with the Web Audio API
+    function playBuzz() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const t0 = ctx.currentTime;
+      const duration = 0.8;
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(0.25, t0 + 0.02);
+      gain.gain.setValueAtTime(0.25, t0 + duration - 0.1);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+      gain.connect(ctx.destination);
+
+      // Two slightly detuned sawtooth oscillators give the harsh buzzer sound
+      [110, 116].forEach(function (freq) {
+        const osc = ctx.createOscillator();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(freq, t0);
+        osc.connect(gain);
+        osc.start(t0);
+        osc.stop(t0 + duration);
+      });
+    }
+
     button.addEventListener("pointerenter", function () {
       if (dodges < maxDodges) dodge();
     });
@@ -122,8 +148,9 @@ I'm a professor for sociology at the Karlsruhe Institute of Technology. My resea
         return;
       }
       warning.textContent = "You were warned...";
+      playBuzz();
       const target = destinations[Math.floor(Math.random() * destinations.length)];
-      setTimeout(function () { window.location.assign(target); }, 400);
+      setTimeout(function () { window.location.assign(target); }, 900);
     });
   })();
 </script>
