@@ -531,6 +531,73 @@ people:
     url: "https://www.bibb.de/de/26480_daniela_rohrbach_schmidt.php"
     photo: images/friends/daniela-rohrbach-schmidt.jpg
 
+  # --- Forschungsprojekte -----------------------------------------------------
+  - id: fabian-ochsenfeld
+    name: "Fabian Ochsenfeld"
+    groups: [4]
+    institution: "Max-Planck-Gesellschaft zur Förderung der Wissenschaften"
+    unit: "Generalverwaltung"
+    city: "Munich"
+    country: "Germany"
+    lat: 48.144
+    lon: 11.581
+    url: "https://scholar.google.com/citations?user=ar-uRCAAAAAJ"
+
+  - id: martin-neugebauer
+    name: "Martin Neugebauer"
+    groups: [4]
+    institution: "Pädagogische Hochschule Karlsruhe"
+    unit: "Institut für Empirische Bildungsforschung"
+    city: "Karlsruhe"
+    country: "Germany"
+    lat: 49.014
+    lon: 8.397
+    url: "https://www.ph-karlsruhe.de/personen/detail/ph8xrz"
+    photo: images/friends/neugebauer.webp
+    distance: 1
+
+  # --- Ehemalige Kolleg:innen am KIT -------------------------------------------
+  - id: simon-pfaff
+    name: "Simon Pfaff"
+    groups: [1]
+    institution: "Forschungsgruppe Wahlen"
+    city: "Mannheim"
+    country: "Germany"
+    lat: 49.488
+    lon: 8.463
+    url: "https://www.researchgate.net/profile/Simon-Pfaff-2"
+
+  - id: tilo-grenz
+    name: "Tilo Grenz"
+    groups: [1]
+    institution: "Pädagogische Hochschule Thurgau"
+    city: "Kreuzlingen (Thurgau)"
+    country: "Switzerland"
+    lat: 47.649
+    lon: 9.175
+    url: "https://phtg.ch/forschung/open-science/team-forschung"
+
+  - id: paul-eisewicht
+    name: "Paul Eisewicht"
+    groups: [1]
+    institution: "Universität Münster"
+    city: "Münster"
+    country: "Germany"
+    lat: 51.964
+    lon: 7.613
+    url: "https://www.uni-muenster.de/Soziologie/en/personen/eisewicht.shtml"
+
+  - id: ana-schilling-miguel
+    name: "Ana Schilling Miguel"
+    groups: [1]
+    institution: "Weisenburger Bau"
+    city: "Karlsruhe"
+    country: "Germany"
+    lat: 49.007
+    lon: 8.404
+    url: "https://www.linkedin.com/in/ana-schilling-miguel-b65281aa/"
+    distance: 1
+
 # Zusätzliche Verbindungen, die sich NICHT aus gemeinsamen Papern ergeben.
 relations:
   - from: andreas-haupt
@@ -575,3 +642,21 @@ relations:
   - from: andreas-haupt
     to: kim-weeden
     label: "Forschungsprojekte"
+  - from: andreas-haupt
+    to: fabian-ochsenfeld
+    label: "Forschungsprojekte"
+  - from: andreas-haupt
+    to: martin-neugebauer
+    label: "Forschungsprojekte"
+  - from: andreas-haupt
+    to: simon-pfaff
+    label: "Ehemaliger Kollege am KIT"
+  - from: andreas-haupt
+    to: tilo-grenz
+    label: "Ehemaliger Kollege am KIT"
+  - from: andreas-haupt
+    to: paul-eisewicht
+    label: "Ehemaliger Kollege am KIT"
+  - from: andreas-haupt
+    to: ana-schilling-miguel
+    label: "Ehemalige Kollegin am KIT"
