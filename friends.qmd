@@ -16,12 +16,7 @@ Data: friends.yml (people, places, extra relations). Joint publications come
 from publications.yml automatically. Drawing: js/friends-network.js.
 -->
 
-Every symbol is a person; lines are joint publications (dotted lines: other
-connections). The map opens on a detailed view of Germany. Zoom out to see
-other countries; a country with three or more people collapses into one node
-when it becomes small on screen, and zooming into it opens it again. Positions
-are approximate. The checkboxes show or hide groups of people (groups overlap).
-The zoom slider and Ctrl + scroll both zoom. Hover for details, click to pin.
+Science is a team sport. I have been lucky to work with many people over the years, and I am grateful for all the things I learned from them. This page is a small tribute to them.
 
 ::: {.column-page}
 <div id="friends-network"><p>Loading the network …</p></div>

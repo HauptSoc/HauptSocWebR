@@ -556,6 +556,18 @@ people:
     photo: images/friends/neugebauer.webp
     distance: 1
 
+  - id: merlin-schaeffer
+    name: "Merlin Schaeffer"
+    groups: [4]
+    institution: "University of Copenhagen"
+    unit: "Department of Sociology"
+    city: "Copenhagen"
+    country: "Denmark"
+    lat: 55.686
+    lon: 12.571
+    url: "https://researchprofiles.ku.dk/en/persons/merlin-schaeffer/"
+    photo: images/friends/merlin-profile.jpg
+
   # --- Ehemalige Kolleg:innen am KIT -------------------------------------------
   - id: simon-pfaff
     name: "Simon Pfaff"
@@ -648,6 +660,9 @@ relations:
   - from: andreas-haupt
     to: martin-neugebauer
     label: "Forschungsprojekte"
+  - from: andreas-haupt
+    to: merlin-schaeffer
+    label: "Ehemaliger Kollege, Forschungsprojekt"
   - from: andreas-haupt
     to: simon-pfaff
     label: "Ehemaliger Kollege am KIT"
